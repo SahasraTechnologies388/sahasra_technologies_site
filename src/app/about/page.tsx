@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Info, Target, Shield, Heart, Award, ArrowRight, Github, Linkedin, Youtube, Send } from "lucide-react";
+import { Info, Target, Shield, Heart, Award } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",

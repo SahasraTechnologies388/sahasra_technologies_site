@@ -1,11 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import Image from "next/image";
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
-import { Mail, Send, Phone, MessageSquare, MapPin, ChevronRight, CheckCircle2, Youtube, Database } from "lucide-react";
+import { Mail, Phone, MessageSquare, MapPin, ChevronRight, CheckCircle2, Youtube, Database } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { cn } from "@/lib/utils";
 
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);

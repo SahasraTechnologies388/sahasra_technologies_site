@@ -153,19 +153,28 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     @apply font-sans;
     font-size: 16px;
   }
+
   body {
     @apply bg-background text-foreground;
     line-height: 1.65;
     letter-spacing: 0.01em;
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     line-height: 1.25;
     letter-spacing: -0.01em;
   }
+
   p {
     line-height: 1.7;
   }
@@ -175,6 +184,7 @@
    TDA Utility Classes
 ───────────────────────────────────────────────── */
 @layer utilities {
+
   /* Teal gradient text — matches TDA headlines */
   .text-teal-gradient {
     @apply bg-clip-text text-transparent;
@@ -187,6 +197,7 @@
     color: #0a0a0a;
     @apply font-semibold rounded-lg px-6 py-3 transition-all duration-200;
   }
+
   .btn-teal:hover {
     background-color: #20b2a5;
     box-shadow: 0 0 20px rgba(48, 213, 200, 0.4);
@@ -199,6 +210,7 @@
     color: #30D5C8;
     @apply font-semibold rounded-lg px-6 py-3 transition-all duration-200 bg-transparent;
   }
+
   .btn-teal-outline:hover {
     background-color: rgba(48, 213, 200, 0.1);
   }
@@ -209,6 +221,7 @@
     border: 1px solid var(--tda-teal-glow);
     @apply rounded-xl p-6 transition-all duration-300;
   }
+
   .tda-card:hover {
     border-color: rgba(48, 213, 200, 0.35);
     box-shadow: 0 8px 30px rgba(48, 213, 200, 0.12);

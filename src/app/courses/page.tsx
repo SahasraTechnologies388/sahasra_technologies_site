@@ -1,8 +1,7 @@
 "use client";
 
-import type { Metadata } from "next";
 import { useState } from "react";
-import { Clock, CheckCircle2, ArrowRight, BookOpen, Users, Award } from "lucide-react";
+import { Clock, CheckCircle2, ArrowRight, BookOpen, Award } from "lucide-react";
 import { courses, type Course } from "@/data/courses";
 import CourseCurriculumModal from "@/components/home/CourseCurriculumModal";
 

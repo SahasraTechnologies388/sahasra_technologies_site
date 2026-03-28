@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { User, CheckCircle2, ArrowRight, Clock, Target, TrendingUp } from "lucide-react";
+import Image from "next/image";
+import { User, CheckCircle2, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Mentorship",
@@ -140,9 +141,11 @@ export default function MentorshipPage() {
                   className="absolute -inset-4 bg-[#30D5C8]/10 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 />
                 <div className="relative rounded-[2rem] overflow-hidden border border-[#30D5C8]/20 bg-card shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
-                  <img 
+                  <Image 
                     src={benefit.image} 
                     alt={benefit.title} 
+                    width={800}
+                    height={500}
                     className="w-full h-auto object-cover aspect-[16/10]"
                   />
                 </div>

@@ -10,7 +10,7 @@ export class EmailService {
   private readonly templatesPath = join(process.cwd(), 'templates');
   private readonly templateCache = new Map<string, string>();
 
-  constructor(private readonly logger: LoggerService) {
+  constructor(private readonly _logger: LoggerService) {
     this.initializeTransporter();
   }
 
@@ -19,11 +19,11 @@ export class EmailService {
     const pass = process.env.GMAIL_APP_PASSWORD;
 
     if (!user || !pass) {
-      this.logger.error('Missing Gmail credentials in .env');
+      this._logger.error('Missing Gmail credentials in .env');
       return;
     }
 
-    this.logger.log(`Initializing email transporter for user: ${user} (SSL Mode/Port 465)`);
+    this._logger.log(`Initializing email transporter for user: ${user} (SSL Mode/Port 465)`);
 
     this.transporter = createTransport({
       host: 'smtp.gmail.com',
@@ -39,54 +39,55 @@ export class EmailService {
     });
 
     // Explicitly verify the connection on initialization
-    this.transporter.verify((error, success) => {
+    this.transporter.verify((error) => {
         if (error) {
-            this.logger.error(`[EmailService] Transporter VERIFICATION FAILED: ${error.message}`);
+            this._logger.error(`[EmailService] Transporter VERIFICATION FAILED: ${error.message}`);
         } else {
-            this.logger.log('[EmailService] Transporter is ready to deliver messages');
+            this._logger.log('[EmailService] Transporter is ready to deliver messages');
         }
     });
   }
 
   async sendEmail(request: EmailRequest): Promise<EmailResponse> {
-    this.logger.log(`[EmailService] Starting email send to: ${request.to}`);
+    this._logger.log(`[EmailService] Starting email send to: ${request.to}`);
 
     try {
       let emailBody = '';
 
       if (request.templateId && request.templateData) {
-        this.logger.log(`[EmailService] Loading template: ${request.templateId}`);
+        this._logger.log(`[EmailService] Loading template: ${request.templateId}`);
         emailBody = await this.loadAndRenderTemplate(request.templateId, request.templateData);
       }
 
       const mailOptions = {
-        from: request.from || `"Sahasra Technologies" <${process.env.GMAIL_USER}>`,
+        from: request.from || `"Sahasra Technologies" <${process.env.GMAIL_USER || ""}>`,
         replyTo: request.templateData?.email || request.from,
         to: request.to,
         subject: request.subject,
         html: emailBody,
       };
 
-      this.logger.log(`[EmailService] SMTP Payload: From=${mailOptions.from}, To=${mailOptions.to}, ReplyTo=${mailOptions.replyTo}`);
-      this.logger.log('[EmailService] Sending email via SMTP...');
+      this._logger.log(`[EmailService] SMTP Payload: From=${mailOptions.from}, To=${mailOptions.to}, ReplyTo=${mailOptions.replyTo}`);
+      this._logger.log('[EmailService] Sending email via SMTP...');
       if (!this.transporter) {
           throw new Error('Transporter not initialized');
       }
       await this.transporter.sendMail(mailOptions);
-      this.logger.log('[EmailService] Email sent successfully');
+      this._logger.log('[EmailService] Email sent successfully');
 
       return {
         data: 'SUCCESS',
       } as EmailResponse;
-    } catch (error: any) {
-      const errorMessage = error.message || 'Unknown error';
-      this.logger.error(`[EmailService] SMTP ERROR: ${errorMessage}`, error.stack);
+    } catch (error: unknown) {
+      const err = error as { message?: string; code?: string; stack?: string };
+      const errorMessage = err.message || 'Unknown error';
+      this._logger.error(`[EmailService] SMTP ERROR: ${errorMessage}`, err.stack);
 
-      if (error.code === 'EAUTH') {
+      if (err.code === 'EAUTH') {
         return { data: 'AUTH_ERROR' } as EmailResponse;
       }
 
-      if (error.code === 'ESOCKET') {
+      if (err.code === 'ESOCKET') {
         return { data: 'NETWORK_ERROR' } as EmailResponse;
       }
 
@@ -102,7 +103,7 @@ export class EmailService {
         const templatePath = join(this.templatesPath, `${templateId}.html`);
         template = await readFile(templatePath, 'utf-8');
         this.templateCache.set(templateId, template);
-        this.logger.log(`Template cached: ${templateId}`);
+        this._logger.log(`Template cached: ${templateId}`);
       }
 
       let rendered = template;
@@ -112,8 +113,9 @@ export class EmailService {
       }
 
       return rendered;
-    } catch (error: any) {
-      this.logger.error(`Failed to load and render template: ${String(error.message)}`, error.stack);
+    } catch (error: unknown) {
+      const err = error as Error;
+      this._logger.error(`Failed to load and render template: ${err.message}`, err.stack);
       return '';
     }
   }

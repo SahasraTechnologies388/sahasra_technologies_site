@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Star, ExternalLink, ArrowRight } from "lucide-react";
+import { Star, ExternalLink } from "lucide-react";
 import { reviews, reviewStats } from "@/data/reviews";
 
 function StarRating({ rating }: { rating: number }) {

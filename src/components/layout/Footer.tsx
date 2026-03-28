@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Youtube, Linkedin, Send, Mail, Database } from "lucide-react";
+import { Github, Youtube, Linkedin, Send, Database } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 const footerLinks = {

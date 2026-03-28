@@ -38,7 +38,7 @@ export class ContactService {
       // 1. Send Admin Enquiry (TO: Constant Admin, FROM: Admin (with user info))
       logger.log(`[ContactService] Attempting to send Admin enquiry...`);
       const adminResponse = await emailService.sendEmail({
-        from: `"${fullName}" <${process.env.GMAIL_USER}>`,
+        from: `"${fullName}" <${process.env.GMAIL_USER || ""}>`,
         to: process.env.ADMIN_EMAIL!,
         subject: `🎓 New Enquiry from ${fullName} – Sahasra Technologies`,
         templateId: "admin-enquiry",
@@ -66,8 +66,9 @@ export class ContactService {
 
       logger.log(`[ContactService] --- ALL EMAILS SENT SUCCESSFULLY ---`);
       return true;
-    } catch (error) {
-      logger.error(`[ContactService] Unexpected Error in pipeline: ${error}`);
+    } catch (error: unknown) {
+      const err = error as Error;
+      logger.error(`[ContactService] Unexpected Error in pipeline: ${err.message}`);
       return false;
     }
   }

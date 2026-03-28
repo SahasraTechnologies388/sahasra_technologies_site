@@ -198,7 +198,7 @@ export default function CoursesPreview() {
         {/* Info strip */}
         <div className="mt-8 text-center">
           <p className="text-[13px] text-muted-foreground">
-            Click <span className="font-semibold text-foreground">"View Full Curriculum"</span> on any course to see the complete module-by-module syllabus.
+            Click <span className="font-semibold text-foreground">&quot;View Full Curriculum&quot;</span> on any course to see the complete module-by-module syllabus.
           </p>
         </div>
       </div>

@@ -2,10 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { 
-  Menu, X, Sun, Moon, 
+import {
+  Menu, X, Sun, Moon,
   Home, BookOpen, Award, MessageSquare, Star,
   Database
 } from "lucide-react";
@@ -18,9 +17,13 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const html = document.documentElement;
-    setIsDark(html.classList.contains("dark"));
-  }, []);
+    requestAnimationFrame(() => {
+      const isDarkTheme = document.documentElement.classList.contains("dark");
+      if (isDarkTheme !== isDark) {
+        setIsDark(isDarkTheme);
+      }
+    });
+  }, [isDark]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -54,7 +57,7 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative flex items-center justify-between h-16 sm:h-20">
-          
+
           {/* Logo - Stylized ST Text Logo */}
           <div className="flex-shrink-0 w-52 sm:w-64">
             <Link href="/" className="flex items-center gap-4 group">

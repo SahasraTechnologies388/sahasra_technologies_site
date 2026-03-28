@@ -152,6 +152,7 @@ export const reviewStats = {
   total: 170,
   average: 4.9,
   fiveStars: 165,
+  trustpilot: "4.9/5",
   source: "Justdial",
   sourceUrl:
     "https://www.justdial.com/Hyderabad/Postgresql-Dba-and-Mysql-Dba-Online-Training-Mithrivanam-Ameerpet/040PXX40-XX40-171006204508-F7A3_BZDET/reviews",
