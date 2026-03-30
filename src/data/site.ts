@@ -7,9 +7,9 @@ export const siteConfig = {
   logo: "ST",
 
   stats: [
-    { value: "1500+", label: "Overseas Students Trained" },
-    { value: "16+ Yrs", label: "Industry Experience" },
-    { value: "170+", label: "Verified Justdial Reviews" },
+    { value: "1700+", label: "Total Students Trained" },
+    { value: "15+ Yrs", label: "Industry Experience" },
+    { value: "170+", label: "Justdial Reviews" },
     { value: "100%", label: "Real-time Lab Focus" },
   ],
 

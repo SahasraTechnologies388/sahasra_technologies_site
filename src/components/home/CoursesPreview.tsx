@@ -179,7 +179,7 @@ export default function CoursesPreview() {
             Two Courses. One Expert. Real Skills.
           </h2>
           <p className="text-muted-foreground text-[14px] max-w-2xl mx-auto leading-relaxed">
-            Deep-dive DBA training from 50 to 60+ hours — taught by <strong>The DBA Admin</strong> with 16+ years of 
+            Deep-dive DBA training from 50 to 60+ hours — taught by <strong>The DBA Admin</strong> with 15+ years of 
             industry experience. Beginner to advanced in a single comprehensive program.
           </p>
         </div>

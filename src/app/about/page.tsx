@@ -62,10 +62,10 @@ export default function AboutPage() {
             <h2 className="text-3xl font-extrabold text-foreground mb-6">Our Journey</h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
                <p>
-                 Sahasra Technologies is led by <strong>The DBA Admin</strong>, a seasoned Database Expert with over <strong>16 years of industry experience</strong> in managing complex database environments and over <strong>10 years of experience in teaching</strong>.
+                 Sahasra Technologies is led by <strong>The DBA Admin</strong>, a seasoned Database Expert with over <strong>15 years of industry experience</strong> in managing complex database environments and over <strong>10 years of experience in teaching</strong>.
                </p>
                <p>
-                 Under his visionary leadership, we have successfully trained more than <strong>1500+ students overseas</strong>, empowering them with the deep technical knowledge required to excel in PostgreSQL and MySQL administration.
+                 Under his visionary leadership, we have successfully trained more than <strong>1700+ students globally</strong>, empowering them with the deep technical knowledge required to excel in PostgreSQL and MySQL administration.
                </p>
                <p>
                  Our focus has always been on &quot;Scratch to Advanced&quot; learning, ensuring that every student—regardless of their starting point—graduates with the confidence to manage production-grade database clusters for global enterprises.
@@ -75,11 +75,11 @@ export default function AboutPage() {
           <div className="relative">
             <div className="aspect-square rounded-3xl overflow-hidden border border-[#30D5C8]/20 bg-[#30D5C8]/5 flex items-center justify-center p-12">
                <div className="text-center">
-                  <div className="text-7xl font-black text-[#30D5C8] mb-2">1500+</div>
-                  <div className="text-xl font-bold text-foreground">Students Trained Overseas</div>
+                  <div className="text-7xl font-black text-[#30D5C8] mb-2">1700+</div>
+                  <div className="text-xl font-bold text-foreground">Students Trained Globally</div>
                   <div className="mt-8 flex justify-center gap-4">
                      <div className="text-sm font-semibold px-4 py-2 rounded-lg bg-[#30D5C8]/10 text-[#30D5C8] border border-[#30D5C8]/20">
-                        16+ Years Industry Experience
+                        15+ Years Industry Experience
                      </div>
                   </div>
                </div>

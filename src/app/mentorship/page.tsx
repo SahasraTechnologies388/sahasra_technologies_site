@@ -110,7 +110,7 @@ export default function MentorshipPage() {
           Accelerate Your Career with Expert Guidance
         </h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-          Personalized 1-on-1 mentorship led by industry veterans. Transform from a developer to a high-demand Database Specialist.
+          Personalized 1-on-1 mentorship led by industry professionals. Transform from a developer to a high-demand Database Specialist.
         </p>
       </section>
 

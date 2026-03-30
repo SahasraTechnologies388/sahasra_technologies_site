@@ -46,7 +46,7 @@ export default function CoursesPage() {
           Professional DBA Certification Courses
         </h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-[15px] leading-relaxed">
-          Two comprehensive programs — PostgreSQL &amp; MySQL — taught by <strong className="text-foreground">The DBA Admin</strong> with 16+ years of production DBA experience. Real labs, real scenarios, real certifications.
+          Two comprehensive programs — PostgreSQL &amp; MySQL — taught by <strong className="text-foreground">The DBA Admin</strong> with 15+ years of production DBA experience. Real labs, real scenarios, real certifications.
         </p>
       </section>
 

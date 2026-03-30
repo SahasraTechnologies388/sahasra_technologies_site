@@ -77,7 +77,7 @@ export default function HeroSection() {
 
           {/* Sub */}
           <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed font-medium">
-            Industry-grade training by <strong className="text-foreground italic">The DBA Admin</strong> — 16+ years of production expertise. 
+            Industry-grade training by <strong className="text-foreground italic">The DBA Admin</strong> — 15+ years of production expertise. 
             From scratch to advanced training with real-time labs and weekend exam support.
           </p>
 
